@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>レアル・マドリード 選手一覧</title>
+</head>
+<body>
+  <h1>レアル・マドリード 選手一覧 (2026-27)</h1>
+  <table border="1">
+    <tr>
+      <th>背番号</th>
+      <th>選手名</th>
+      <th>ポジション</th>
+    </tr>
+    <% let number = 0; %>
+    <% for( let row of data ) { %>
+      <tr>
+        <td><%= row.number %></td>
+        <td><a href="/realmadrid/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.position %></td>
+      </tr>
+      <% number += 1; %>
+    <% } %>
+  </table>
+  <p><a href="/realmadrid/create">選手を新規追加</a></p>
+</body>
+</html>

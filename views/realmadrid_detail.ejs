@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の詳細</title>
+</head>
+<body>
+  <h1><%= data.name %> の詳細</h1>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>背番号</td><td><%= data.number %></td></tr>
+    <tr><td>選手名</td><td><%= data.name %></td></tr>
+    <tr><td>ポジション</td><td><%= data.position %></td></tr>
+    <tr><td>国籍</td><td><%= data.country %></td></tr>
+    <tr><td>身長</td><td><%= data.height %></td></tr>
+  </table>
+  <p>
+    <a href="/realmadrid/edit/<%= id %>">編集</a> |
+    <a href="/realmadrid/delete/<%= id %>">削除</a> |
+    <a href="/realmadrid">一覧に戻る</a>
+  </p>
+</body>
+</html>

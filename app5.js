@@ -3,6 +3,7 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
 let station = [
   { id:1, code:"JE01", name:"東京駅"},
@@ -107,6 +108,208 @@ app.get("/janken", (req, res) => {
     total: total
   }
   res.render( 'janken', display );
+});
+
+let yokai = [
+  { id: 1, name: "ジバニャン", tribe: "プリチー族", rank: "D", favorite: "チョコボー", skill: "ひゃくれつ肉球" },
+  { id: 2, name: "ウィスパー", tribe: "ニョロロン族", rank: "C", favorite: "ソフトクリーム", skill: "口からでまかせ" },
+  { id: 3, name: "コマさん", tribe: "プリチー族", rank: "D", favorite: "ソフトクリーム", skill: "ひとだま乱舞" },
+  { id: 4, name: "ブシニャン", tribe: "イサマシ族", rank: "S", favorite: "魚介", skill: "かつお節斬り" },
+  { id: 5, name: "オロチ", tribe: "ニョロロン族", rank: "S", favorite: "魚介", skill: "やまたのおろち" },
+  { id: 6, name: "キュウビ", tribe: "フシギ族", rank: "S", favorite: "おでん", skill: "紅蓮地獄" }
+];
+
+// 1. 一覧表示
+app.get("/yokai", (req, res) => {
+  res.render('yokai', { data: yokai });
+});
+
+// 2. 新規登録画面
+app.get("/yokai/create", (req, res) => {
+  res.render('yokai_new');
+});
+
+// 3. 新規登録処理
+app.post("/yokai", (req, res) => {
+  const id = yokai.length > 0 ? yokai[yokai.length - 1].id + 1 : 1;
+  const newdata = {
+    id: id,
+    name: req.body.name,
+    tribe: req.body.tribe,
+    rank: req.body.rank,
+    favorite: req.body.favorite,
+    skill: req.body.skill
+  };
+  yokai.push(newdata);
+  res.redirect('/yokai');
+});
+
+// 4. 詳細画面
+app.get("/yokai/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = yokai[number];
+  res.render('yokai_detail', { id: number, data: detail });
+});
+
+// 5. 編集画面
+app.get("/yokai/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = yokai[number];
+  res.render('yokai_edit', { id: number, data: detail });
+});
+
+// 6. 更新処理
+app.post("/yokai/update/:number", (req, res) => {
+  const number = req.params.number;
+  yokai[number].name = req.body.name;
+  yokai[number].tribe = req.body.tribe;
+  yokai[number].rank = req.body.rank;
+  yokai[number].favorite = req.body.favorite;
+  yokai[number].skill = req.body.skill;
+  res.redirect('/yokai');
+});
+
+// 7. 削除処理
+app.get("/yokai/delete/:number", (req, res) => {
+  const number = req.params.number;
+  yokai.splice(number, 1);
+  res.redirect('/yokai');
+});
+
+let realmadrid = [
+  { id: 1, number: 1, name: "ティボー・クルトワ", position: "GK", country: "ベルギー", height: "200cm" },
+  { id: 2, number: 4, name: "ディーン・ハイセン", position: "DF", country: "スペイン", height: "195cm" },
+  { id: 3, number: 12, name: "トレント・アレクサンダー＝アーノルド", position: "DF", country: "イングランド", height: "175cm" },
+  { id: 4, number: 16, name: "イブライマ・コナテ", position: "DF", country: "フランス", height: "194cm" },
+  { id: 5, number: 5, name: "ジュード・ベリンガム", position: "MF", country: "イングランド", height: "186cm" },
+  { id: 6, number: 8, name: "フェデリコ・バルベルデ", position: "MF", country: "ウルグアイ", height: "182cm" },
+  { id: 7, number: 20, name: "ベルナルド・シウバ", position: "MF", country: "ポルトガル", height: "173cm" },
+  { id: 8, number: 7, name: "ヴィニシウス・ジュニオール", position: "FW", country: "ブラジル", height: "176cm" },
+  { id: 9, number: 10, name: "キリアン・エムバペ", position: "FW", country: "フランス", height: "178cm" }
+];
+
+// 1. 一覧表示
+app.get("/realmadrid", (req, res) => {
+  res.render('realmadrid', { data: realmadrid });
+});
+
+// 2. 新規登録画面
+app.get("/realmadrid/create", (req, res) => {
+  res.render('realmadrid_new');
+});
+
+// 3. 新規登録処理
+app.post("/realmadrid", (req, res) => {
+  const id = realmadrid.length > 0 ? realmadrid[realmadrid.length - 1].id + 1 : 1;
+  const newdata = {
+    id: id,
+    number: req.body.number,
+    name: req.body.name,
+    position: req.body.position,
+    country: req.body.country,
+    height: req.body.height
+  };
+  realmadrid.push(newdata);
+  res.redirect('/realmadrid');
+});
+
+// 4. 詳細画面
+app.get("/realmadrid/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = realmadrid[number];
+  res.render('realmadrid_detail', { id: number, data: detail });
+});
+
+// 5. 編集画面
+app.get("/realmadrid/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = realmadrid[number];
+  res.render('realmadrid_edit', { id: number, data: detail });
+});
+
+// 6. 更新処理
+app.post("/realmadrid/update/:number", (req, res) => {
+  const number = req.params.number;
+  realmadrid[number].number = req.body.number;
+  realmadrid[number].name = req.body.name;
+  realmadrid[number].position = req.body.position;
+  realmadrid[number].country = req.body.country;
+  realmadrid[number].height = req.body.height;
+  res.redirect('/realmadrid');
+});
+
+// 7. 削除処理
+app.get("/realmadrid/delete/:number", (req, res) => {
+  const number = req.params.number;
+  realmadrid.splice(number, 1);
+  res.redirect('/realmadrid');
+});
+
+let marugame = [
+  { id: 1, name: "釜揚げうどん", category: "うどん", temp: "温", price: 370, description: "もちもちの麺を茹で湯ごと特製のつけだしで味わう看板メニュー" },
+  { id: 2, name: "かけうどん", category: "うどん", temp: "温・冷", price: 420, description: "いりこや昆布を使ったこだわりの白だしで味わう定番うどん" },
+  { id: 3, name: "ぶっかけうどん", category: "うどん", temp: "温・冷", price: 420, description: "濃いめのつゆを麺に絡めて食べる人気メニュー" },
+  { id: 4, name: "釜玉うどん", category: "うどん", temp: "温", price: 530, description: "茹でたての熱い麺に生玉子を絡めた濃厚な味わい" },
+  { id: 5, name: "明太釜玉うどん", category: "うどん", temp: "温", price: 620, description: "釜玉うどんにピリ辛の明太子を乗せた贅沢な一杯" },
+  { id: 6, name: "かしわ天", category: "天ぷら", temp: "温", price: 210, description: "特製ダレに漬け込んだジューシーな鶏むね肉の天ぷら" },
+  { id: 7, name: "野菜かき揚げ", category: "天ぷら", temp: "温", price: 190, description: "玉ねぎや人参などが入ったサクサク食感の大きなかき揚げ" }
+];
+
+// 1. 一覧表示
+app.get("/marugame", (req, res) => {
+  res.render('marugame', { data: marugame });
+});
+
+// 2. 新規登録画面
+app.get("/marugame/create", (req, res) => {
+  res.render('marugame_new');
+});
+
+// 3. 新規登録処理
+app.post("/marugame", (req, res) => {
+  const id = marugame.length > 0 ? marugame[marugame.length - 1].id + 1 : 1;
+  const newdata = {
+    id: id,
+    name: req.body.name,
+    category: req.body.category,
+    temp: req.body.temp,
+    price: Number(req.body.price),
+    description: req.body.description
+  };
+  marugame.push(newdata);
+  res.redirect('/marugame');
+});
+
+// 4. 詳細画面
+app.get("/marugame/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = marugame[number];
+  res.render('marugame_detail', { id: number, data: detail });
+});
+
+// 5. 編集画面
+app.get("/marugame/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = marugame[number];
+  res.render('marugame_edit', { id: number, data: detail });
+});
+
+// 6. 更新処理
+app.post("/marugame/update/:number", (req, res) => {
+  const number = req.params.number;
+  marugame[number].name = req.body.name;
+  marugame[number].category = req.body.category;
+  marugame[number].temp = req.body.temp;
+  marugame[number].price = Number(req.body.price);
+  marugame[number].description = req.body.description;
+  res.redirect('/marugame');
+});
+
+// 7. 削除処理
+app.get("/marugame/delete/:number", (req, res) => {
+  const number = req.params.number;
+  marugame.splice(number, 1);
+  res.redirect('/marugame');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

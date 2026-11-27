@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の編集</title>
+</head>
+<body>
+  <h1><%= data.name %> の編集</h1>
+  <form action="/yokai/update/<%= id %>" method="POST">
+    <p>名前：<input type="text" name="name" value="<%= data.name %>" required></p>
+    <p>種族：<input type="text" name="tribe" value="<%= data.tribe %>" required></p>
+    <p>ランク：<input type="text" name="rank" value="<%= data.rank %>" required></p>
+    <p>好物：<input type="text" name="favorite" value="<%= data.favorite %>" required></p>
+    <p>必殺技：<input type="text" name="skill" value="<%= data.skill %>" required></p>
+    <input type="submit" value="更新">
+  </form>
+  <p><a href="/yokai/<%= id %>">詳細に戻る</a></p>
+</body>
+</html>

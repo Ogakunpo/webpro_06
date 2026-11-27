@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選手の新規登録</title>
+</head>
+<body>
+  <h1>選手の新規登録</h1>
+  <form action="/realmadrid" method="POST">
+    <p>背番号：<input type="number" name="number" required></p>
+    <p>選手名：<input type="text" name="name" required></p>
+    <p>ポジション：<input type="text" name="position" placeholder="GK / DF / MF / FW" required></p>
+    <p>国籍：<input type="text" name="country" required></p>
+    <p>身長：<input type="text" name="height" placeholder="例: 180cm" required></p>
+    <input type="submit" value="登録">
+  </form>
+  <p><a href="/realmadrid">一覧に戻る</a></p>
+</body>
+</html>

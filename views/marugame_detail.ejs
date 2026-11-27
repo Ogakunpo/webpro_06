@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の詳細</title>
+</head>
+<body>
+  <h1><%= data.name %> の詳細</h1>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>メニュー名</td><td><%= data.name %></td></tr>
+    <tr><td>カテゴリ</td><td><%= data.category %></td></tr>
+    <tr><td>温・冷</td><td><%= data.temp %></td></tr>
+    <tr><td>価格（並）</td><td><%= data.price %>円</td></tr>
+    <tr><td>特徴</td><td><%= data.description %></td></tr>
+  </table>
+  <p>
+    <a href="/marugame/edit/<%= id %>">編集</a> |
+    <a href="/marugame/delete/<%= id %>">削除</a> |
+    <a href="/marugame">一覧に戻る</a>
+  </p>
+</body>
+</html>

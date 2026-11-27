@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の詳細</title>
+</head>
+<body>
+  <h1><%= data.name %> の詳細</h1>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>名前</td><td><%= data.name %></td></tr>
+    <tr><td>種族</td><td><%= data.tribe %></td></tr>
+    <tr><td>ランク</td><td><%= data.rank %>ランク</td></tr>
+    <tr><td>好物</td><td><%= data.favorite %></td></tr>
+    <tr><td>必殺技</td><td><%= data.skill %></td></tr>
+  </table>
+  <p>
+    <a href="/yokai/edit/<%= id %>">編集</a> |
+    <a href="/yokai/delete/<%= id %>">削除</a> |
+    <a href="/yokai">一覧に戻る</a>
+  </p>
+</body>
+</html>

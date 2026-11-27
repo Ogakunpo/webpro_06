@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の編集</title>
+</head>
+<body>
+  <h1><%= data.name %> の編集</h1>
+  <form action="/marugame/update/<%= id %>" method="POST">
+    <p>メニュー名：<input type="text" name="name" value="<%= data.name %>" required></p>
+    <p>カテゴリ：<input type="text" name="category" value="<%= data.category %>" required></p>
+    <p>温・冷：<input type="text" name="temp" value="<%= data.temp %>" required></p>
+    <p>価格（円）：<input type="number" name="price" value="<%= data.price %>" required></p>
+    <p>特徴：<input type="text" name="description" value="<%= data.description %>" size="50" required></p>
+    <input type="submit" value="更新">
+  </form>
+  <p><a href="/marugame/<%= id %>">詳細に戻る</a></p>
+</body>
+</html>
