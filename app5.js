@@ -182,17 +182,14 @@ let yokai = [
   { id: 6, name: "キュウビ", tribe: "フシギ族", rank: "S", favorite: "おでん", skill: "紅蓮地獄" }
 ];
 
-// 1. 一覧表示
 app.get("/yokai", (req, res) => {
   res.render('yokai', { data: yokai });
 });
 
-// 2. 新規登録画面
 app.get("/yokai/create", (req, res) => {
   res.render('yokai_new');
 });
 
-// 3. 新規登録処理
 app.post("/yokai", (req, res) => {
   const id = yokai.length > 0 ? yokai[yokai.length - 1].id + 1 : 1;
   const newdata = {
@@ -207,21 +204,18 @@ app.post("/yokai", (req, res) => {
   res.redirect('/yokai');
 });
 
-// 4. 詳細画面
 app.get("/yokai/:number", (req, res) => {
   const number = req.params.number;
   const detail = yokai[number];
   res.render('yokai_detail', { id: number, data: detail });
 });
 
-// 5. 編集画面
 app.get("/yokai/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = yokai[number];
   res.render('yokai_edit', { id: number, data: detail });
 });
 
-// 6. 更新処理
 app.post("/yokai/update/:number", (req, res) => {
   const number = req.params.number;
   yokai[number].name = req.body.name;
@@ -232,7 +226,6 @@ app.post("/yokai/update/:number", (req, res) => {
   res.redirect('/yokai');
 });
 
-// 7. 削除処理
 app.get("/yokai/delete/:number", (req, res) => {
   const number = req.params.number;
   yokai.splice(number, 1);
@@ -251,17 +244,14 @@ let realmadrid = [
   { id: 9, number: 10, name: "キリアン・エムバペ", position: "FW", country: "フランス", height: "178cm" }
 ];
 
-// 1. 一覧表示
 app.get("/realmadrid", (req, res) => {
   res.render('realmadrid', { data: realmadrid });
 });
 
-// 2. 新規登録画面
 app.get("/realmadrid/create", (req, res) => {
   res.render('realmadrid_new');
 });
 
-// 3. 新規登録処理
 app.post("/realmadrid", (req, res) => {
   const id = realmadrid.length > 0 ? realmadrid[realmadrid.length - 1].id + 1 : 1;
   const newdata = {
@@ -276,21 +266,18 @@ app.post("/realmadrid", (req, res) => {
   res.redirect('/realmadrid');
 });
 
-// 4. 詳細画面
 app.get("/realmadrid/:number", (req, res) => {
   const number = req.params.number;
   const detail = realmadrid[number];
   res.render('realmadrid_detail', { id: number, data: detail });
 });
 
-// 5. 編集画面
 app.get("/realmadrid/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = realmadrid[number];
   res.render('realmadrid_edit', { id: number, data: detail });
 });
 
-// 6. 更新処理
 app.post("/realmadrid/update/:number", (req, res) => {
   const number = req.params.number;
   realmadrid[number].number = req.body.number;
@@ -301,7 +288,6 @@ app.post("/realmadrid/update/:number", (req, res) => {
   res.redirect('/realmadrid');
 });
 
-// 7. 削除処理
 app.get("/realmadrid/delete/:number", (req, res) => {
   const number = req.params.number;
   realmadrid.splice(number, 1);
@@ -318,17 +304,14 @@ let marugame = [
   { id: 7, name: "野菜かき揚げ", category: "天ぷら", temp: "温", price: 190, description: "玉ねぎや人参などが入ったサクサク食感の大きなかき揚げ" }
 ];
 
-// 1. 一覧表示
 app.get("/marugame", (req, res) => {
   res.render('marugame', { data: marugame });
 });
 
-// 2. 新規登録画面
 app.get("/marugame/create", (req, res) => {
   res.render('marugame_new');
 });
 
-// 3. 新規登録処理
 app.post("/marugame", (req, res) => {
   const id = marugame.length > 0 ? marugame[marugame.length - 1].id + 1 : 1;
   const newdata = {
@@ -343,21 +326,18 @@ app.post("/marugame", (req, res) => {
   res.redirect('/marugame');
 });
 
-// 4. 詳細画面
 app.get("/marugame/:number", (req, res) => {
   const number = req.params.number;
   const detail = marugame[number];
   res.render('marugame_detail', { id: number, data: detail });
 });
 
-// 5. 編集画面
 app.get("/marugame/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = marugame[number];
   res.render('marugame_edit', { id: number, data: detail });
 });
 
-// 6. 更新処理
 app.post("/marugame/update/:number", (req, res) => {
   const number = req.params.number;
   marugame[number].name = req.body.name;
@@ -368,7 +348,6 @@ app.post("/marugame/update/:number", (req, res) => {
   res.redirect('/marugame');
 });
 
-// 7. 削除処理
 app.get("/marugame/delete/:number", (req, res) => {
   const number = req.params.number;
   marugame.splice(number, 1);
