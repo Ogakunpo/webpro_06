@@ -1,3 +1,5 @@
+"use strict";
+
 const express = require("express");
 const app = express();
 
@@ -228,20 +230,28 @@ app.post("/yokai/update/:number", (req, res) => {
 
 app.get("/yokai/delete/:number", (req, res) => {
   const number = req.params.number;
+  const detail = yokai[number];
+  res.render('yokai_delete', { id: number, data: detail });
+});
+
+app.post("/yokai/delete/:number", (req, res) => {
+  const number = req.params.number;
   yokai.splice(number, 1);
   res.redirect('/yokai');
 });
 
 let realmadrid = [
   { id: 1, number: 1, name: "ティボー・クルトワ", position: "GK", country: "ベルギー", height: "200cm" },
-  { id: 2, number: 4, name: "ディーン・ハイセン", position: "DF", country: "スペイン", height: "195cm" },
-  { id: 3, number: 12, name: "トレント・アレクサンダー＝アーノルド", position: "DF", country: "イングランド", height: "175cm" },
-  { id: 4, number: 16, name: "イブライマ・コナテ", position: "DF", country: "フランス", height: "194cm" },
-  { id: 5, number: 5, name: "ジュード・ベリンガム", position: "MF", country: "イングランド", height: "186cm" },
-  { id: 6, number: 8, name: "フェデリコ・バルベルデ", position: "MF", country: "ウルグアイ", height: "182cm" },
-  { id: 7, number: 20, name: "ベルナルド・シウバ", position: "MF", country: "ポルトガル", height: "173cm" },
-  { id: 8, number: 7, name: "ヴィニシウス・ジュニオール", position: "FW", country: "ブラジル", height: "176cm" },
-  { id: 9, number: 10, name: "キリアン・エムバペ", position: "FW", country: "フランス", height: "178cm" }
+  { id: 2, number: 17, name: "マルク・ククレジャ", position: "DF", country: "スペイン", height: "173cm" },
+  { id: 3, number: 4, name: "ディーン・ハイセン", position: "DF", country: "スペイン", height: "195cm" },
+  { id: 4, number: 12, name: "トレント・アレクサンダー＝アーノルド", position: "DF", country: "イングランド", height: "175cm" },
+  { id: 5, number: 16, name: "イブライマ・コナテ", position: "DF", country: "フランス", height: "194cm" },
+  { id: 6, number: 5, name: "ジュード・ベリンガム", position: "MF", country: "イングランド", height: "186cm" },
+  { id: 7, number: 15, name: "アルダ・ギュレル", position: "MF", country: "トルコ", height: "175cm" },
+  { id: 8, number: 8, name: "フェデリコ・バルベルデ", position: "MF", country: "ウルグアイ", height: "182cm" },
+  { id: 9, number: 20, name: "ベルナルド・シウバ", position: "MF", country: "ポルトガル", height: "173cm" },
+  { id: 10, number: 7, name: "ヴィニシウス・ジュニオール", position: "FW", country: "ブラジル", height: "176cm" },
+  { id: 11, number: 10, name: "キリアン・エムバペ", position: "FW", country: "フランス", height: "178cm" }
 ];
 
 app.get("/realmadrid", (req, res) => {
@@ -289,6 +299,12 @@ app.post("/realmadrid/update/:number", (req, res) => {
 });
 
 app.get("/realmadrid/delete/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = realmadrid[number];
+  res.render('realmadrid_delete', { id: number, data: detail });
+});
+
+app.post("/realmadrid/delete/:number", (req, res) => {
   const number = req.params.number;
   realmadrid.splice(number, 1);
   res.redirect('/realmadrid');
@@ -349,6 +365,12 @@ app.post("/marugame/update/:number", (req, res) => {
 });
 
 app.get("/marugame/delete/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = marugame[number];
+  res.render('marugame_delete', { id: number, data: detail });
+});
+
+app.post("/marugame/delete/:number", (req, res) => {
   const number = req.params.number;
   marugame.splice(number, 1);
   res.redirect('/marugame');

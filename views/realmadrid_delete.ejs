@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の削除確認</title>
+</head>
+<body>
+  <h1><%= data.name %> の削除確認</h1>
+  <p>次の選手を削除します．削除すると元に戻せません．よろしいですか？</p>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>背番号</td><td><%= data.number %></td></tr>
+    <tr><td>選手名</td><td><%= data.name %></td></tr>
+    <tr><td>ポジション</td><td><%= data.position %></td></tr>
+    <tr><td>国籍</td><td><%= data.country %></td></tr>
+    <tr><td>身長</td><td><%= data.height %></td></tr>
+  </table>
+  <form action="/realmadrid/delete/<%= id %>" method="POST">
+    <input type="submit" value="削除する">
+  </form>
+  <p><a href="/realmadrid/<%= id %>">キャンセル（詳細に戻る）</a></p>
+</body>
+</html>

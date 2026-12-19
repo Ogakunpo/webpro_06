@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の削除確認</title>
+</head>
+<body>
+  <h1><%= data.name %> の削除確認</h1>
+  <p>次のメニューを削除します．削除すると元に戻せません．よろしいですか？</p>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>メニュー名</td><td><%= data.name %></td></tr>
+    <tr><td>カテゴリ</td><td><%= data.category %></td></tr>
+    <tr><td>温・冷</td><td><%= data.temp %></td></tr>
+    <tr><td>価格（並）</td><td><%= data.price %>円</td></tr>
+    <tr><td>特徴</td><td><%= data.description %></td></tr>
+  </table>
+  <form action="/marugame/delete/<%= id %>" method="POST">
+    <input type="submit" value="削除する">
+  </form>
+  <p><a href="/marugame/<%= id %>">キャンセル（詳細に戻る）</a></p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の削除確認</title>
+</head>
+<body>
+  <h1><%= data.name %> の削除確認</h1>
+  <p>次の妖怪を削除します．削除すると元に戻せません．よろしいですか？</p>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>名前</td><td><%= data.name %></td></tr>
+    <tr><td>種族</td><td><%= data.tribe %></td></tr>
+    <tr><td>ランク</td><td><%= data.rank %>ランク</td></tr>
+    <tr><td>好物</td><td><%= data.favorite %></td></tr>
+    <tr><td>必殺技</td><td><%= data.skill %></td></tr>
+  </table>
+  <form action="/yokai/delete/<%= id %>" method="POST">
+    <input type="submit" value="削除する">
+  </form>
+  <p><a href="/yokai/<%= id %>">キャンセル（詳細に戻る）</a></p>
+</body>
+</html>
